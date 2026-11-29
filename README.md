@@ -69,6 +69,9 @@ in `lib/main.dart`. The UI does not need to change:
 
 Set `isDemo` to `false` and the demo banner disappears.
 
+A ready-made Firestore backend design (security rules, index, emulator tests) is in
+[`firebase/`](firebase/README.md). The Flutter side is not connected to it yet.
+
 ### Safety by design
 
 The app is aimed at young people, so players never type free text: a nickname

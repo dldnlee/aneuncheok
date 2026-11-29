@@ -1,0 +1,13 @@
+{
+  "name": "aneuncheok-firebase",
+  "private": true,
+  "description": "Firestore security rules and their emulator tests for 아는척",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-aneuncheok \"node --test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.37.0"
+  }
+}
