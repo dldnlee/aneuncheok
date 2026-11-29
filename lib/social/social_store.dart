@@ -174,18 +174,30 @@ class SocialStore extends ChangeNotifier {
   Future<AddFriendResult> addFriend(String input) async {
     final code = normalizeCode(input);
     if (code == null) return AddFriendResult.invalidCode;
-    final result = await repository.addFriend(code, myCode: _identity.code);
-    if (result == AddFriendResult.added) {
-      _friends = await repository.friends();
-      _notify();
+    try {
+      final result = await repository.addFriend(code, myCode: _identity.code);
+      if (result == AddFriendResult.added) {
+        _friends = await repository.friends();
+        _notify();
+      }
+      return result;
+    } catch (_) {
+      // Offline or the server refused: tell the player instead of crashing.
+      return AddFriendResult.failed;
     }
-    return result;
   }
 
   Future<void> removeFriend(String code) async {
-    await repository.removeFriend(code);
-    _friends = await repository.friends();
-    _notify();
+    try {
+      await repository.removeFriend(code);
+      _friends = _friends.where((f) => f.code != code).toList();
+      _notify();
+      _friends = await repository.friends();
+      _notify();
+    } catch (_) {
+      // The friend is already gone from the list; the next refresh retries
+      // loading the others.
+    }
   }
 
   // ---- internals ------------------------------------------------------

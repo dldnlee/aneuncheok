@@ -49,9 +49,12 @@ with `flutter run --release` on a phone before you upload.
    - Content rating (IARC questionnaire). It is an educational quiz app.
    - Target audience: it is aimed at young people. Choosing an age group that
      includes under-13s brings in Google's Families policies, so decide this on purpose.
-   - Data safety: the app has no `INTERNET` permission and makes no network
-     calls; progress is stored on the device only. Update this the day a real
-     social backend is added.
+   - Data safety: the manifest declares `INTERNET` (for the optional online
+     friends feature), but a normal build (without `--dart-define=ONLINE_SOCIAL=true`)
+     sends nothing and keeps progress on the device only. Check this with a network
+     capture on a real phone before you answer "no data collected". With the online
+     mode on, you collect a user id and app activity (XP, streak, badges) that other
+     players can see, so the answers and the privacy policy change.
    - If asked about health features: the 건강 cards are general information, not medical advice.
 4. **Store listing**: use the files in `assets/store/`
    - `icon-512.png` (512x512 app icon)

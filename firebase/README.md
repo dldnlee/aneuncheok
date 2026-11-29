@@ -1,8 +1,10 @@
 # Firebase backend for friends and rankings
 
-Config for the online version of the friends and weekly leaderboard features. The
-app does not use it yet: it still runs on `DemoSocialRepository`. Nothing here
-touches the Flutter build.
+Config for the online version of the friends and weekly leaderboard features.
+The app talks to it through `FirebaseSocialRepository`
+(`lib/social/firebase_social_repository.dart`), but only when it is built with
+`--dart-define=ONLINE_SOCIAL=true`. By default it still runs on the labeled demo
+players.
 
 | File | What it is |
 | --- | --- |
@@ -43,6 +45,34 @@ cd firebase
 npm install
 npm test
 ```
+
+## Connect the app (Android)
+
+1. In the Firebase console (Project settings > Your apps > Android app
+   `com.eunwon.aneuncheok`) download `google-services.json` and save it as
+   `android/app/google-services.json`. It is git-ignored because this repo is
+   public; `google-services.json.example` shows the shape. Also restrict its API
+   key in Google Cloud console > APIs & Services > Credentials (Android app
+   `com.eunwon.aneuncheok` plus your signing SHA-1, and only the Firebase APIs).
+2. Turn on Authentication > Sign-in method > Anonymous, create the Firestore
+   database, and deploy the rules and index (below).
+3. Run or build with the switch on:
+
+   ```sh
+   flutter run --dart-define=ONLINE_SOCIAL=true
+   flutter build appbundle --release --dart-define=ONLINE_SOCIAL=true
+   ```
+
+If Firebase cannot start (for example the file is missing), the app falls back to
+the demo players, which stay labeled "🧪 데모 모드". iOS and web always use the demo
+players for now (they need their own Firebase config).
+
+**Do not ship with the switch on yet.** Still missing, in this order: an opt-in
+screen (today every app start publishes the nickname, avatar and stats), a
+"delete my online profile" button, the privacy policy and the Play Data safety
+update, and a decision on under-14 users. A reinstall gives a player a new friend
+code and a new anonymous id, so the old profile stays behind; consider cleaning up
+profiles that have not been updated for a while.
 
 ## Deploy (needs a Firebase project and login)
 

@@ -69,8 +69,10 @@ in `lib/main.dart`. The UI does not need to change:
 
 Set `isDemo` to `false` and the demo banner disappears.
 
-A ready-made Firestore backend design (security rules, index, emulator tests) is in
-[`firebase/`](firebase/README.md). The Flutter side is not connected to it yet.
+A Firestore backend (security rules, index, emulator tests) and a
+`FirebaseSocialRepository` for it are ready: see [`firebase/`](firebase/README.md).
+It is off by default and turned on with `--dart-define=ONLINE_SOCIAL=true` (Android
+only for now); the opt-in screen and privacy work listed there come first.
 
 ### Safety by design
 

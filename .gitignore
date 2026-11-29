@@ -49,3 +49,8 @@ app.*.map.json
 .env*
 CLAUDE.md
 .claude
+# Firebase client config. Not a secret, but this repo is public, so each developer
+# adds their own copy (see firebase/README.md). android/app/google-services.json.example
+# shows the shape.
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist

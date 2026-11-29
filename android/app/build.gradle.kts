@@ -7,6 +7,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase (online friends and rankings). Applied only when the client config
+// is present, so builds without google-services.json still work. The file is not
+// committed: see firebase/README.md.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 // Release signing. The upload keystore and android/key.properties are private
 // and git-ignored; see RELEASING.md and android/key.properties.example.
 val keystoreProperties = Properties()

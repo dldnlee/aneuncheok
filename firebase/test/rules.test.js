@@ -123,6 +123,12 @@ test('field values are validated', async () => {
   }
 });
 
+test('nickname length counts characters, not bytes (Korean nicknames)', async () => {
+  const ref = (code) => doc(db('alice'), 'profiles', code);
+  await assertSucceeds(setDoc(ref('ABC123'), profile('alice', { nickname: '가'.repeat(24) })));
+  await assertFails(setDoc(ref('ABD123'), profile('alice', { nickname: '가'.repeat(25) })));
+});
+
 test('anyone signed in can look up a profile by code', async () => {
   await seed('ABC123', 'alice');
   const snap = await assertSucceeds(getDoc(doc(db('bob'), 'profiles', 'ABC123')));

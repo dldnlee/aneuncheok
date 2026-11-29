@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/root_shell.dart';
+import 'social/online.dart';
 import 'social/social_repository.dart';
 import 'social/social_store.dart';
 import 'state/progress_store.dart';
@@ -17,9 +18,11 @@ Future<void> main() async {
       store: progress,
       social: SocialStore(
         progress: progress,
-        // Simulated players. To go live, implement SocialRepository against a
-        // real backend and pass it here instead.
-        repository: DemoSocialRepository(prefs: prefs),
+        // Real players when built with --dart-define=ONLINE_SOCIAL=true (see
+        // lib/social/online.dart); otherwise simulated players.
+        repository:
+            await createOnlineRepository(prefs) ??
+            DemoSocialRepository(prefs: prefs),
         prefs: prefs,
       ),
     ),

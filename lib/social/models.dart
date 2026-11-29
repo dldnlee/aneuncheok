@@ -88,4 +88,13 @@ class GlobalBoard {
   final int playersAheadOfMe;
 }
 
-enum AddFriendResult { added, alreadyFriends, notFound, selfCode, invalidCode }
+enum AddFriendResult {
+  added,
+  alreadyFriends,
+  notFound,
+  selfCode,
+  invalidCode,
+
+  /// The server could not be reached (online mode only).
+  failed,
+}

@@ -690,6 +690,7 @@ class _AddFriendSheetState extends State<AddFriendSheet> {
         AddFriendResult.selfCode => '내 코드예요 😅 친구의 코드를 입력해 주세요',
         AddFriendResult.notFound => '이 코드를 가진 친구를 찾지 못했어요',
         AddFriendResult.alreadyFriends => '이미 친구예요!',
+        AddFriendResult.failed => '인터넷 연결을 확인하고 다시 시도해 주세요',
         AddFriendResult.added => null,
       };
     });
