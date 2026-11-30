@@ -8,6 +8,14 @@
         { "fieldPath": "weeklyXp", "order": "DESCENDING" },
         { "fieldPath": "totalXp", "order": "DESCENDING" }
       ]
+    },
+    {
+      "collectionGroup": "profiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "weekKey", "order": "ASCENDING" },
+        { "fieldPath": "weeklyXp", "order": "ASCENDING" }
+      ]
     }
   ],
   "fieldOverrides": []

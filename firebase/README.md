@@ -9,7 +9,7 @@ players.
 | File | What it is |
 | --- | --- |
 | `firestore.rules` | Security rules for the `profiles` collection |
-| `firestore.indexes.json` | Index for the weekly leaderboard query |
+| `firestore.indexes.json` | Two indexes: the weekly top list, and the "players ahead of me" count |
 | `firebase.json` | Points the CLI at the two files above, sets up the emulator |
 | `test/rules.test.js` | Rules tests, run against the local Firestore emulator |
 
@@ -82,4 +82,9 @@ npx firebase deploy --only firestore:rules,firestore:indexes --project <project-
 ```
 
 Create the Firestore database first. Its location cannot be changed afterwards;
-`asia-northeast3` (Seoul) is the natural choice for Korean users.
+`asia-northeast3` (Seoul) is the natural choice for Korean users (this project uses it).
+
+After deploying, a new index can take several minutes before queries that need it
+work, even once the console lists it as ready. Until then a query fails with
+`FAILED_PRECONDITION ... currently building`. The emulator and the unit tests do
+not check indexes, so test new queries against the real project.
